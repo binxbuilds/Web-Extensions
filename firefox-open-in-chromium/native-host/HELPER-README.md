@@ -6,7 +6,7 @@ Windows 10 or 11 and Firefox 142 or newer. Windows only for now; Linux and macOS
 
 ## Install (one time)
 
-1. Download **open-in-chromium-helper-setup-\<version>.exe** from the releases page: https://github.com/binXbuilds/Web-Extensions/releases
+1. Download **open-in-chromium-helper-setup-\<version>.exe** from the releases page: https://github.com/binxbuilds/Web-Extensions/releases
 2. Double-click it. A message says the helper is installed.
 3. If Firefox is open, restart it. Then open the add-on's Settings and click **Check again**.
 
