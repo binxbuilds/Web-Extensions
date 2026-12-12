@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Open in Chromium Browser",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Open the current page in Chrome, Edge, Brave, Vivaldi and other Chromium browsers, with one click or a shortcut.",
   "icons": {
     "48": "icons/icon-48.png",

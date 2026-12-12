@@ -19,7 +19,7 @@ The setup copies the helper to `%LOCALAPPDATA%\OpenInChromium` and registers it 
 Open PowerShell and run the setup with `/uninstall`, for example:
 
 ```powershell
-& "$env:USERPROFILE\Downloads\open-in-chromium-helper-setup-1.2.0.exe" /uninstall
+& "$env:USERPROFILE\Downloads\open-in-chromium-helper-setup-1.2.1.exe" /uninstall
 ```
 
 Then remove the add-on in `about:addons`.

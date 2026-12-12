@@ -12,7 +12,7 @@
   // The browser that a click on the toolbar icon opens directly ('' means the popup opens instead).
   const TOOLBAR_KEY = 'toolbarBrowser';
   // Where the helper's setup program is published.
-  const HELPER_URL = 'https://github.com/binXbuilds/Web-Extensions/releases';
+  const HELPER_URL = 'https://github.com/binxbuilds/Web-Extensions/releases';
 
   // Display order and look of each browser. Ids must match native-host/src/Browsers.cs.
   const KNOWN = [
