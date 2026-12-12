@@ -22,7 +22,7 @@ Firefox 142 or newer.
 | The add-on | The popup, settings, right-click menu and shortcuts | `dist\open-in-chromium-<version>.xpi` |
 | The native helper | A small program that starts the browser. Firefox cannot start programs by itself, so the add-on needs it. | `dist\open-in-chromium-helper-<version>.zip` |
 
-The add-on cannot install the helper on its own, so the helper is a separate one-time setup.
+The add-on cannot install the helper on its own, so the helper has a one-time setup: double-click `open-in-chromium-helper-setup-<version>.exe` (built by `npm run build`), then restart Firefox. No PowerShell or other software is needed. See [native-host/HELPER-README.md](native-host/HELPER-README.md).
 
 ## Set up (for development)
 
@@ -34,11 +34,7 @@ The add-on cannot install the helper on its own, so the helper is a separate one
    npm run build
    ```
 
-3. Register the helper from this folder:
-
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\native-host\install.ps1
-   ```
+3. Register the helper: double-click `dist\open-in-chromium-helper-setup-<version>.exe`, the same file users get. To register the copy in `native-host\` instead, run `native-host\install.ps1` in PowerShell.
 
    It prints the browsers it found, builds the helper program `native-host\oic-host.exe`, and registers it for your Windows user only. Re-run it after changing `native-host\src\`.
 

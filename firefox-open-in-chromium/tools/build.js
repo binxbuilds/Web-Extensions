@@ -10,6 +10,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 const { zipFiles } = require('./zip');
 
 const root = path.join(__dirname, '..');
@@ -25,7 +26,7 @@ function helperFileNames() {
     .filter((f) => f.endsWith('.cs'))
     .sort()
     .map((f) => `src/${f}`);
-  return [...sources, 'install.ps1', 'HELPER-README.md'];
+  return [...sources, 'setup/Setup.cs', 'install.ps1', 'HELPER-README.md'];
 }
 
 // Every file under dir, as { name, data } with forward-slash names. Dot-files are skipped.
@@ -55,8 +56,44 @@ function clearOldOutput() {
   // Keep dist/signed (your signed copies) and anything else you put there.
   fs.rmSync(path.join(distDir, 'src'), { recursive: true, force: true });
   for (const entry of fs.existsSync(distDir) ? fs.readdirSync(distDir) : []) {
-    if (entry.endsWith('.xpi') || entry.endsWith('.zip')) fs.rmSync(path.join(distDir, entry), { force: true });
+    if (entry.endsWith('.xpi') || entry.endsWith('.zip') || entry.endsWith('.exe')) {
+      fs.rmSync(path.join(distDir, entry), { force: true });
+    }
   }
+}
+
+// Compiles the helper program, then the one-file setup program with the helper embedded in it.
+// Uses the C# compiler that ships with Windows; on a PC without it the build says so and goes on.
+function compileWithCsc(csc, args) {
+  const result = spawnSync(csc, ['/nologo', ...args], { encoding: 'utf8' });
+  if (result.status !== 0) throw new Error(`Building failed:\n${result.stdout}${result.stderr}`);
+}
+
+function buildSetup(version) {
+  const csc = path.join(process.env.WINDIR || 'C:\\Windows', 'Microsoft.NET', 'Framework64', 'v4.0.30319', 'csc.exe');
+  if (!fs.existsSync(csc)) {
+    console.log('Skipped the setup program: the C# compiler (csc.exe) was not found.');
+    return;
+  }
+  const buildDir = path.join(distDir, 'build');
+  fs.mkdirSync(buildDir, { recursive: true });
+  const helperExe = path.join(buildDir, 'oic-host.exe');
+  const helperSources = fs.readdirSync(path.join(hostDir, 'src'))
+    .filter((f) => f.endsWith('.cs'))
+    .map((f) => path.join(hostDir, 'src', f));
+  compileWithCsc(csc, [
+    '/target:winexe', '/optimize+', '/platform:anycpu', `/out:${helperExe}`,
+    '/r:System.Management.dll', '/r:System.Drawing.dll', '/r:System.Web.Extensions.dll', ...helperSources,
+  ]);
+
+  const setupExe = path.join(distDir, `open-in-chromium-helper-setup-${version}.exe`);
+  compileWithCsc(csc, [
+    '/target:winexe', '/optimize+', '/platform:anycpu', `/out:${setupExe}`,
+    '/r:System.Windows.Forms.dll', `/resource:${helperExe},oic-host.exe`,
+    path.join(hostDir, 'setup', 'Setup.cs'),
+  ]);
+  fs.rmSync(buildDir, { recursive: true, force: true });
+  console.log(`Wrote ${path.relative(root, setupExe)}`);
 }
 
 function main() {
@@ -81,6 +118,9 @@ function main() {
   const helperZip = path.join(distDir, `${ADDON_NAME}-helper-${version}.zip`);
   fs.writeFileSync(helperZip, zipFiles(helperFiles));
   console.log(`Wrote ${path.relative(root, helperZip)}`);
+
+  // 3) The one-file setup for the helper (double-click to install).
+  buildSetup(version);
 }
 
 if (require.main === module) {

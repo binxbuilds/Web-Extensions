@@ -1,30 +1,25 @@
 # Open in Chromium Browser: native helper
 
-The Firefox add-on opens pages in Chromium browsers through this small helper. It only runs when you click, and it only works on Windows.
+Firefox can only start other programs through a helper that is registered on your PC. The setup below does that in one step.
 
-## What you need
+Windows 10 or 11 and Firefox 142 or newer. Windows only for now; Linux and macOS support is planned for a future build.
 
-- Windows 10 or 11
-- Firefox 142 or newer
+## Install (one time)
 
-Nothing else is needed. The installer builds the helper with the C# compiler that comes with Windows.
+1. Download **open-in-chromium-helper-setup-\<version>.exe** from the releases page: https://github.com/binXbuilds/Web-Extensions/releases
+2. Double-click it. A message says the helper is installed.
+3. If Firefox is open, restart it. Then open the add-on's Settings and click **Check again**.
 
-## Install (once)
+Windows may show "Windows protected your PC", because this setup is not signed yet. Click **More info**, then **Run anyway**. The source code is in the repository, and you can build the same file yourself (see the README there).
 
-1. Extract this zip to a folder you keep, for example `Documents\OpenInChromiumHelper`.
-2. Open PowerShell in that folder and run:
-
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\install.ps1
-   ```
-
-3. The installer lists the browsers it found, builds the helper program (`oic-host.exe`), and registers it for your Windows user only. Nothing else on the PC is changed.
-4. If Firefox is open, restart it. Then install the add-on.
+The setup copies the helper to `%LOCALAPPDATA%\OpenInChromium` and registers it for your Windows user only. It needs no administrator rights, no other software, and changes nothing else.
 
 ## Uninstall
 
+Open PowerShell and run the setup with `/uninstall`, for example:
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall
+& "$env:USERPROFILE\Downloads\open-in-chromium-helper-setup-1.2.0.exe" /uninstall
 ```
 
 Then remove the add-on in `about:addons`.
@@ -38,10 +33,14 @@ Then remove the add-on in `about:addons`.
 
 Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera, Opera GX, Yandex Browser and Chromium, when they are installed in their usual folders.
 
-If a browser is installed somewhere else, open the add-on's Settings and type the full path to its `.exe` in **Program path**. The helper accepts the path only if the file exists and its program name is that browser.
+If a browser is installed somewhere else, open the add-on's Settings and type the full path to its `.exe` in **Program path**. The helper accepts the path only if it is on this PC, the file exists, and its program name is that browser.
 
 ## Troubleshooting
 
-- "Native helper is not installed": run `install.ps1` again, then restart Firefox.
-- "The C# compiler (csc.exe) was not found": it comes with Windows (.NET Framework 4.x). Check that `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe` exists.
-- A browser does not open or is listed as not found: check that it is installed in its usual folder, or type its full `.exe` path under **Program path** in the add-on's Settings.
+- **"The native helper is not installed"**: run the setup once, restart Firefox, then click **Check again**.
+- **The setup says it could not install**: close Firefox, then run the setup again.
+- **A browser is listed as not found**: type its full path under **Program path** in Settings.
+
+## For developers
+
+This zip also holds the helper's source code and `install.ps1`, which builds and registers the helper from a copy of the source folder. The one-file setup is built by `npm run build` in the repository.

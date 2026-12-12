@@ -10,7 +10,7 @@ Decide these first. Some cannot be changed later.
 
 | Decision | Recommendation | Why |
 | --- | --- | --- |
-| Add-on ID (`browser_specific_settings.gecko.id` in `extension/manifest.json`) | Use `{0a570109-a67d-42c4-bf3d-4def5d6aa764}` (already set). It is random, so no domain or email is needed. | The ID is permanent once listed. It must match the default in `native-host/install.ps1`, which the installer uses to register the helper. |
+| Add-on ID (`browser_specific_settings.gecko.id` in `extension/manifest.json`) | Use `{0a570109-a67d-42c4-bf3d-4def5d6aa764}` (already set). It is random, so no domain or email is needed. | The ID is permanent once listed. It must match the ID in `native-host/setup/Setup.cs`, which registers the helper for it. |
 | Listed or unlisted | **Listed** to publish on AMO. **Unlisted** if you only want a signed file for yourself and friends. | Unlisted gets a signed `.xpi` without a public listing page. |
 | License | MIT (short, permissive). The text is in `LICENSE`. | The form asks for a license. Put your name in `LICENSE` first. |
 | Support email | A mailbox you check, not a personal one if you prefer. | Required by the form for listed add-ons. |
@@ -77,7 +77,7 @@ HOW IT WORKS
 
 REQUIREMENTS
 • Windows 10 or 11, and Firefox 142 or newer.
-• A small helper program, installed once on your PC. Download it from [link to the helper download] and follow its readme. It needs nothing else: the installer uses the C# compiler that comes with Windows.
+• A small helper program, set up once on your PC. Download the setup from [link to the releases page], double-click it, and restart Firefox. It needs no other software.
 
 PRIVACY
 • The address of the page is passed only to the helper on your PC, so it can open it. Nothing is sent to any server, and nothing is tracked. Settings stay on your computer. See the privacy policy.
@@ -148,14 +148,14 @@ Source code: the add-on is submitted exactly as it is. Nothing is minified, tran
 
 How to test (needs Windows and Firefox 142 or newer):
 1. Use Windows 10 or 11 with Firefox 142 or newer.
-2. Download the helper zip from [link], extract it, open PowerShell in that folder and run: powershell -ExecutionPolicy Bypass -File .\install.ps1
+2. Download open-in-chromium-helper-setup-<version>.exe from [link to the releases page] and double-click it once. If Windows shows "Windows protected your PC" (the setup is not signed yet), choose More info, then Run anyway.
    It prints the browsers it found (browsers that are not installed show "missing") and registers the helper for the current Windows user only.
 3. Install this add-on (the .xpi you received).
 4. Open any https page, for example https://example.com. Click the toolbar button and choose an installed browser in the popup. The page opens in that browser. (If a favourite browser is set in Settings, a click on the toolbar button opens the page there directly instead.)
 5. Right-click a page or a link, and choose "Open in other browser".
 6. Keyboard shortcuts: Ctrl+Shift+1 opens the page in the first browser shown in the popup. The keys can be changed in about:addons.
 
-Without the helper, the add-on shows "Native helper is not installed" and does nothing else. Uninstall the helper with: powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall
+Without the helper, the add-on shows "The native helper is not installed" with the steps to set it up, and does nothing else. The helper is removed by running the setup with /uninstall.
 
 Permissions:
 - menus: the "Open in other browser" submenu, and the Settings entry in the right-click menu of the toolbar icon.

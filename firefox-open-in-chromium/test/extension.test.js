@@ -127,7 +127,8 @@ test('missing native helper: no menu, and a readable warning instead of a crash'
   await sleep();
   assert.deepEqual(menuIds(fb), ['oic-settings']);
   assert.equal(warnings.length, 1);
-  assert.match(warnings[0], /Native helper is not installed/);
+  assert.match(warnings[0], /native helper is not installed/i);
+  assert.match(warnings[0], /restart Firefox/);
 });
 
 test('clicking a menu item on a link opens the link URL in that browser', async () => {

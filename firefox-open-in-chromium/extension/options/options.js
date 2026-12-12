@@ -149,6 +149,7 @@ async function load() {
 
   const detected = await OIC.listBrowsers();
   helperOk = detected.ok;
+  document.getElementById('helper-card').hidden = detected.ok;
   if (detected.ok) {
     helperEl.textContent = 'Native helper: connected.';
     helperEl.className = 'pill ok';
@@ -192,6 +193,10 @@ document.getElementById('toolbar-browser').addEventListener('change', async (eve
 document.getElementById('refresh').addEventListener('click', async () => {
   await load();
   flash('Checked');
+});
+
+document.getElementById('helper-link').addEventListener('click', () => {
+  browser.tabs.create({ url: OIC.HELPER_URL });
 });
 
 // Firefox lets people change the keys in another tab; refresh the list when this page is shown again.

@@ -11,6 +11,8 @@
   const CUSTOM_PATHS_KEY = 'customPaths';
   // The browser that a click on the toolbar icon opens directly ('' means the popup opens instead).
   const TOOLBAR_KEY = 'toolbarBrowser';
+  // Where the helper's setup program is published.
+  const HELPER_URL = 'https://github.com/binXbuilds/Web-Extensions/releases';
 
   // Display order and look of each browser. Ids must match native-host/src/Browsers.cs.
   const KNOWN = [
@@ -37,7 +39,7 @@
   function describeError(err) {
     const text = (err && err.message) || String(err);
     if (/no such native application/i.test(text)) {
-      return 'Native helper is not installed. Run the helper\'s install.ps1 (see the README), then click "Check again" in Settings.';
+      return 'The native helper is not installed. Run its setup once (see Settings), restart Firefox, then click "Check again".';
     }
     return text;
   }
@@ -212,6 +214,7 @@
     loadCustomPaths,
     saveCustomPath,
     TOOLBAR_KEY,
+    HELPER_URL,
     loadToolbarBrowser,
     saveToolbarBrowser,
     iconImageData,

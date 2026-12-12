@@ -427,6 +427,10 @@ input[type="checkbox"]:checked::before { transform: translateX(16px); }
 
 .saved { color: var(--ok); font-size: 12px; font-weight: 600; min-height: 1em; }
 
+/* Numbered steps (settings page) */
+.steps { margin: 6px 0 0; padding-left: 20px; color: var(--muted); }
+.steps li { margin: 4px 0; }
+
 /* Drop-down used on the settings page */
 .select {
   min-width: 240px;
