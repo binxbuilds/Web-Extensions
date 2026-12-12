@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+dist/
+web-ext-artifacts/
+
+# Built on your PC by native-host/install.ps1 (the manifest holds local paths)
+native-host/oic-host.exe
+native-host/open_in_chromium_host.json
+
+# Logs and editor files
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,18 @@
+{
+  "name": "firefox-open-in-chromium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox extension and Windows native helper: open the current page in Chromium-based browsers.",
+  "scripts": {
+    "build": "node tools/build.js",
+    "sign": "node tools/sign.js",
+    "test": "node --test",
+    "lint": "web-ext lint --source-dir extension"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "web-ext": "^10.10.0"
+  }
+}

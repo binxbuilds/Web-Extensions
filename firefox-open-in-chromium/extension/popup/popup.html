@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open in Chromium Browser</title>
+  <link rel="stylesheet" href="../lib/ui.css">
+</head>
+<body class="popup">
+  <header class="top">
+    <div class="brand">
+      <img src="../icons/icon-48.png" alt="" width="24" height="24">
+      <span>Open in</span>
+    </div>
+    <button id="settings" class="gear" type="button" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h10M18 7h2M4 17h2M10 17h10"/>
+        <circle cx="16" cy="7" r="2"/>
+        <circle cx="8" cy="17" r="2"/>
+      </svg>
+    </button>
+  </header>
+
+  <div id="grid" class="grid" role="group" aria-label="Browsers"></div>
+
+  <section class="page-card" aria-label="Current page">
+    <span id="host" class="page-host">No page</span>
+    <span id="page" class="page-url"></span>
+  </section>
+  <p id="status" class="status" role="status"></p>
+
+  <script src="../lib/common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

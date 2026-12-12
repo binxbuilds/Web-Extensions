@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Open in Chromium Browser",
+  "version": "1.2.0",
+  "description": "Open the current page in Chrome, Edge, Brave, Vivaldi and other Chromium browsers, with one click or a shortcut.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "menus",
+    "nativeMessaging",
+    "notifications",
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "scripts": ["lib/common.js", "background.js"]
+  },
+  "action": {
+    "default_title": "Open in Chromium Browser",
+    "default_icon": {
+      "32": "icons/icon-32.png",
+      "64": "icons/icon-64.png"
+    },
+    "default_popup": "popup/popup.html"
+  },
+  "commands": {
+    "quick-open-1": {
+      "suggested_key": { "default": "Ctrl+Shift+1" },
+      "description": "Open this page in the first browser shown in the popup"
+    },
+    "quick-open-2": {
+      "suggested_key": { "default": "Ctrl+Shift+2" },
+      "description": "Open this page in the second browser shown in the popup"
+    },
+    "quick-open-3": {
+      "suggested_key": { "default": "Ctrl+Shift+3" },
+      "description": "Open this page in the third browser shown in the popup"
+    },
+    "quick-open-4": {
+      "suggested_key": { "default": "Ctrl+Shift+4" },
+      "description": "Open this page in the fourth browser shown in the popup"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{0a570109-a67d-42c4-bf3d-4def5d6aa764}",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["browsingActivity"]
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open in Chromium Browser – Settings</title>
+  <link rel="stylesheet" href="../lib/ui.css">
+</head>
+<body class="options">
+  <header class="top">
+    <div>
+      <h1>Open in Chromium Browser</h1>
+      <p class="subtitle">Choose the browsers you use and how to reach them.</p>
+    </div>
+    <p id="helper" class="pill">Checking the native helper…</p>
+  </header>
+
+  <section class="card">
+    <h2>Browsers</h2>
+    <p class="hint">
+      If a browser is not found, type the full path to its <strong>.exe</strong> in <strong>Program path</strong>.
+      Only a path to that browser's own program is accepted.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Browser</th>
+          <th>Status</th>
+          <th class="c">Show in popup</th>
+          <th class="c">Right-click menu</th>
+          <th>Program path</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="row-actions">
+      <button id="refresh" class="btn" type="button">Check again</button>
+      <span id="saved" class="saved" role="status"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Toolbar icon</h2>
+    <p class="hint">
+      For mouse users. With a browser chosen here, one click on the toolbar icon opens the current page in that browser,
+      instead of opening the popup, and the icon shows that browser's icon. Right-click the icon to open Settings.
+    </p>
+    <div class="row-actions">
+      <label for="toolbar-browser" class="hint">A click on the icon opens</label>
+      <select id="toolbar-browser" class="select"></select>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Keyboard shortcuts</h2>
+    <p class="hint">
+      Each shortcut opens the current page in the browser at its position in the popup (1st to 4th, under
+      <strong>Show in popup</strong>). They work on any web page, without opening the popup.
+    </p>
+    <p class="hint">
+      Any key combination you set in Firefox works, including one that uses a remapped key. For example, if a
+      key-remapping tool makes Caps Lock act as a modifier, <kbd>Caps Lock</kbd> + <kbd>B</kbd> can be set the same way as
+      <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd>. Set the keys under <strong>Change shortcuts</strong>.
+    </p>
+    <div id="shortcut-list"></div>
+    <div class="row-actions">
+      <span class="hint">Keys are set in Firefox's shortcut settings.</span>
+      <button id="shortcuts" class="btn" type="button">Change shortcuts</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <p class="hint">
+      The helper starts the browser you pick and brings its window to the front. The address of the current page is
+      passed only to the helper on this PC. The helper does not store it or send it anywhere.
+    </p>
+  </section>
+
+  <script src="../lib/common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

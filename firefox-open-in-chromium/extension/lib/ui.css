@@ -1,0 +1,456 @@
+/* Shared styles for the popup and the settings page.
+ * Sizes are fixed on purpose: a popup that changes width or height while its data loads
+ * is what made it jump. */
+
+:root {
+  color-scheme: light dark;
+  --accent: #5b4bd5;
+  --accent-soft: rgba(91, 75, 213, 0.12);
+  --accent-line: rgba(91, 75, 213, 0.45);
+  --bg: #f3f4f9;
+  --surface: #ffffff;
+  --surface-2: #e9ebf4;
+  --text: #171923;
+  --muted: #6a6f82;
+  --line: rgba(23, 25, 35, 0.09);
+  --error: #c42b1c;
+  --ok: #0f7b3f;
+  --ok-soft: rgba(15, 123, 63, 0.12);
+  --error-soft: rgba(196, 43, 28, 0.10);
+  --shadow: 0 1px 2px rgba(16, 18, 28, 0.06), 0 4px 12px rgba(16, 18, 28, 0.05);
+  --shadow-lift: 0 2px 4px rgba(16, 18, 28, 0.08), 0 10px 22px rgba(16, 18, 28, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #958aff;
+    --accent-soft: rgba(149, 138, 255, 0.16);
+    --accent-line: rgba(149, 138, 255, 0.55);
+    --bg: #17181f;
+    --surface: #22242e;
+    --surface-2: #2d3040;
+    --text: #f1f2f7;
+    --muted: #9da2b5;
+    --line: rgba(255, 255, 255, 0.08);
+    --error: #ff8f85;
+    --ok: #6fd693;
+    --ok-soft: rgba(111, 214, 147, 0.14);
+    --error-soft: rgba(255, 143, 133, 0.14);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-lift: 0 4px 14px rgba(0, 0, 0, 0.45);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  font: 13px/1.45 system-ui, "Segoe UI Variable", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 2px;
+}
+
+/* ---------- Toolbar popup ---------- */
+
+html.popup,
+body.popup {
+  width: 348px;
+  height: auto;
+}
+
+body.popup {
+  padding: 14px;
+  overflow: hidden;
+}
+
+.popup .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.brand img {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: block;
+}
+
+.gear {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.gear:hover { background: var(--surface-2); color: var(--text); }
+.gear svg { width: 17px; height: 17px; }
+
+.page-card {
+  margin-top: 14px;
+  height: 58px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+}
+
+.page-host {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page-url {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 8px;
+  min-height: 92px;
+  margin-top: 12px;
+  padding-top: 4px;
+}
+
+/* One slot: the browser tile, with its keyboard shortcut underneath. */
+.slot {
+  width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.hotkey {
+  width: 72px;
+  height: 14px;
+  overflow: hidden;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hotkey.none {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.tile {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--accent-line);
+}
+
+.tile:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+.tile:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 3px; }
+
+.tile:disabled {
+  opacity: 0.42;
+  filter: grayscale(0.5);
+  box-shadow: none;
+  cursor: default;
+}
+
+.tile img,
+.badge {
+  width: 38px;
+  height: 38px;
+  display: block;
+  border-radius: 10px;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.badge.has-icon { background: none; }
+
+/* Settings page: one row per shortcut command */
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.shortcut-row:last-child { border-bottom: none; }
+.shortcut-row span { color: var(--muted); }
+
+.status {
+  min-height: 18px;
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.status.error { color: var(--error); }
+.status.ok { color: var(--ok); }
+
+/* Status shown as a pill on the settings page */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.error { background: var(--error-soft); color: var(--error); }
+
+/* ---------- Settings page ---------- */
+
+body.options {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 20px 40px;
+}
+
+.options .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.options h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card {
+  margin-top: 16px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.hint { color: var(--muted); margin: 0; }
+.hint strong { color: var(--text); font-weight: 600; }
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th, td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--accent-soft); }
+th { color: var(--muted); font-size: 12px; font-weight: 600; }
+th.c, td.c { text-align: center; width: 128px; }
+td.ok { color: var(--ok); font-weight: 600; }
+td.muted { color: var(--muted); }
+
+.app-icon {
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+
+.app-icon:not([src]) { display: none; }
+
+/* Checkboxes drawn as switches */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background 0.15s ease;
+}
+
+input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+
+input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+input[type="checkbox"]:checked::before { transform: translateX(16px); }
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+
+.btn:hover { border-color: var(--accent-line); }
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.saved { color: var(--ok); font-size: 12px; font-weight: 600; min-height: 1em; }
+
+/* Drop-down used on the settings page */
+.select {
+  min-width: 240px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+
+/* Program path box, one per browser row */
+.path-cell { min-width: 230px; }
+
+.path-input {
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.path-input::placeholder { color: var(--muted); font-family: inherit; }
+
+.path-error { margin-top: 4px; font-size: 11px; color: var(--error); }
