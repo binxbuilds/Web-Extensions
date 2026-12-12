@@ -160,6 +160,15 @@ describe('native helper (C#)', () => {
     assert.equal(chrome.pathError, null, 'a browser without a set path has no error');
   });
 
+  test('a program on a network share is refused, even when it exists', async (t) => {
+    if (buildError) t.skip(buildError);
+    const share = '\\\\localhost\\C$\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe';
+    const { reply } = await talk({ action: 'list', customPaths: { brave: share } });
+    const brave = reply.browsers.find((b) => b.id === 'brave');
+    assert.equal(brave.installed, false);
+    assert.match(brave.pathError, /on this PC/);
+  });
+
   test('open never starts a program that is not the browser it was set for', async (t) => {
     if (buildError) t.skip(buildError);
     const notepad = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'notepad.exe');

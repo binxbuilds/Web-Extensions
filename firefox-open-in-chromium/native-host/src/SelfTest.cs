@@ -102,6 +102,10 @@ internal static class SelfTest
         string windowsProgram = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "notepad.exe");
         Check("a path to another program is refused",
             Browsers.Resolve("chrome", windowsProgram, out problem) == null && problem == "That program is not Google Chrome.");
+        Check("a path on a network share is refused",
+            Browsers.Resolve("chrome", @"\\localhost\C$\Program Files\Google\Chrome\Application\chrome.exe", out problem) == null && problem != null);
+        Check("an extended-length path is refused",
+            Browsers.Resolve("chrome", @"\\?\C:\Program Files\Google\Chrome\Application\chrome.exe", out problem) == null && problem != null);
         Check("a path that is not a full .exe path is refused",
             Browsers.Resolve("chrome", "chrome.exe", out problem) == null && problem != null);
         Check("a path with a quote is refused",

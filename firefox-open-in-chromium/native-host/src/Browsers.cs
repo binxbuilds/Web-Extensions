@@ -129,6 +129,12 @@ internal static class Browsers
         {
             return "Enter the full path to the browser's .exe file.";
         }
+        // Only a program on a local drive. A network path (\\server\share, or a \\?\ path) is refused, so the
+        // helper never starts a program that is kept on another computer.
+        if (!Regex.IsMatch(path, @"^[A-Za-z]:\\"))
+        {
+            return "Use a program on this PC, with its drive letter (for example C:\\...\\brave.exe).";
+        }
         if (!Path.IsPathRooted(path) || !path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
         {
             return "Enter the full path to the browser's .exe file.";
